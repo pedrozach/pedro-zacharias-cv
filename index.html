@@ -1,607 +1,389 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedro Zacharias — Senior Data Engineer</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0f1117;
-      --surface: #1a1d27;
-      --border: #2a2d3e;
-      --accent: #6c63ff;
-      --accent2: #00d4aa;
-      --text: #e2e8f0;
-      --muted: #8892a4;
-      --tag-bg: #1e2235;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* ── HERO ── */
-    header {
-      background: linear-gradient(135deg, #0f1117 0%, #1a1530 50%, #0d1f2d 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 64px 40px 48px;
-      position: relative;
-      overflow: hidden;
-    }
-    header::before {
-      content: '';
-      position: absolute;
-      top: -120px; right: -120px;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(108,99,255,.15) 0%, transparent 70%);
-    }
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: -80px; left: 30%;
-      width: 300px; height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,212,170,.10) 0%, transparent 70%);
-    }
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #fff 0%, #c7c2ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--accent2);
-      font-weight: 500;
-      margin-top: 6px;
-      letter-spacing: .5px;
-    }
-    .contacts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 24px;
-    }
-    .contacts a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: .9rem;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      transition: color .2s;
-    }
-    .contacts a:hover { color: var(--accent2); }
-    .contacts svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-    /* ── LAYOUT ── */
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 40px 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
-    }
-
-    /* ── SECTION ── */
-    section {}
-    .section-label {
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ── CARD ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-bottom: 16px;
-      transition: border-color .2s;
-    }
-    .card:last-child { margin-bottom: 0; }
-    .card:hover { border-color: #3a3d5e; }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .card-company {
-      color: var(--accent2);
-      font-weight: 500;
-    }
-    .card-date {
-      font-size: .82rem;
-      color: var(--muted);
-      white-space: nowrap;
-      padding-top: 3px;
-    }
-    .card-desc {
-      font-size: .9rem;
-      color: #a8b4c6;
-      margin-bottom: 14px;
-    }
-    .card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .card ul li {
-      font-size: .88rem;
-      color: #9ba8be;
-      padding-left: 20px;
-      position: relative;
-    }
-    .card ul li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: .75rem;
-      top: 3px;
-    }
-
-    /* ── HIGHLIGHT BADGE ── */
-    .badge {
-      display: inline-block;
-      font-size: .72rem;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 20px;
-      background: rgba(108,99,255,.18);
-      color: #a09aff;
-      margin-left: 10px;
-      vertical-align: middle;
-    }
-    .badge.green {
-      background: rgba(0,212,170,.15);
-      color: #00d4aa;
-    }
-
-    /* ── EDUCATION ── */
-    .edu-meta {
-      font-size: .82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .edu-meta span { color: var(--accent2); font-weight: 600; }
-    .thesis {
-      margin-top: 14px;
-      padding: 14px 18px;
-      background: var(--bg);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      font-size: .86rem;
-      color: #9ba8be;
-    }
-    .thesis strong { color: var(--text); display: block; margin-bottom: 6px; }
-    .thesis a { color: var(--accent2); text-decoration: none; }
-    .thesis a:hover { text-decoration: underline; }
-
-    /* ── SKILLS GRID ── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
-    }
-    .skill-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .skill-group h4 {
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      font-size: .78rem;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      color: #a8b4c6;
-    }
-
-    /* ── CERTIFICATIONS ── */
-    .certs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .cert {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: .85rem;
-      color: var(--text);
-    }
-    .cert-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent2);
-      flex-shrink: 0;
-    }
-
-    /* ── COLLAPSE TOGGLE ── */
-    #experience .card {
-      cursor: pointer;
-      user-select: none;
-    }
-    .card-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .toggle-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 2px;
-      cursor: pointer;
-      line-height: 0;
-      flex-shrink: 0;
-      transition: color .2s;
-    }
-    .toggle-btn svg {
-      width: 15px;
-      height: 15px;
-      transition: transform .3s ease;
-    }
-    #experience .card.collapsed .toggle-btn svg {
-      transform: rotate(-90deg);
-    }
-    #experience .card-header:hover .toggle-btn { color: var(--accent2); }
-    .card-body {
-      overflow: hidden;
-      max-height: 800px;
-      opacity: 1;
-      transition: max-height .35s ease, opacity .25s ease;
-    }
-    #experience .card.collapsed .card-body {
-      max-height: 0;
-      opacity: 0;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      header { padding: 48px 24px 36px; }
-      main { padding: 36px 24px 60px; }
-      .card { padding: 22px 20px; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pedro Zacharias | Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="cv-styles.css" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='8' rx='12' ry='4' fill='%234f8ef7'/><rect x='4' y='8' width='24' height='16' fill='%234f8ef7'/><ellipse cx='16' cy='24' rx='12' ry='4' fill='%232563eb'/><ellipse cx='16' cy='14' rx='12' ry='4' fill='%2393c5fd' opacity='0.6'/></svg>" />
 </head>
 <body>
 
-<header>
-  <div class="hero-inner">
-    <h1>Pedro Zacharias</h1>
-    <p class="subtitle">Senior Data Engineer &nbsp;·&nbsp; +6 Years of Experience</p>
-    <div class="contacts">
-      <a href="mailto:pedro.zacharias@hotmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-        pedro.zacharias@hotmail.com
-      </a>
-      <a href="https://linkedin.com/in/pedrozacharias/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        /in/pedrozacharias
-      </a>
-      <a href="tel:+351967939358">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +351 967 939 358
-      </a>
+<!-- ============================== NAV ============================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="dot"></span>
+      <span><b>Pedro Zacharias</b> <span class="sub">/ data eng</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" data-sec="about">about</a>
+      <a href="#skills" data-sec="skills">skills</a>
+      <a href="#experience" data-sec="experience">experience</a>
+      <a href="#projects" data-sec="projects">projects</a>
+      <a href="#education" data-sec="education">education</a>
+      <a href="#contact" data-sec="contact" class="nav-cta">contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="avail"><span class="ping"><span></span></span> Senior Data Engineer · OLX Group</span>
+      <h1>Pedro<br />Zacharias<br /><span class="accent">Data Engineer.</span></h1>
+      <p class="role">$ building data platforms &amp; AI solutions<span class="blink">_</span></p>
+      <p class="lede">I design and operate the pipelines, data products, and AI powered systems that turn messy raw events into trusted, query ready insights, across AWS, Airflow, and LLM backed APIs.</p>
+      <div class="hero-actions">
+        <a href="mailto:pedrozacharias1@gmail.com" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          Get in touch
+        </a>
+        <a href="#experience" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          View experience
+        </a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="profilecard">
+        <div class="profile-avatar">
+          <img src="pedro-profile.jpg" alt="Pedro Zacharias" />
+        </div>
+        <div class="meta" style="padding: 12px 14px 14px;">
+          <div class="row"><span class="k">location</span><span class="v">Lisbon, PT · remote</span></div>
+          <div class="row"><span class="k">focus</span><span class="v">pipelines + AI/ML</span></div>
+          <div class="row"><span class="k">cloud</span><span class="v">AWS · Azure</span></div>
+          <div class="row"><span class="k">github</span><span class="v"><a href="https://github.com/pedrozach" target="_blank" rel="noopener" style="color:var(--text-2)">pedrozach</a></span></div>
+          <div class="row"><span class="k">linkedin</span><span class="v dot"><a href="https://linkedin.com/in/pedrozacharias/" target="_blank" rel="noopener" style="color:var(--text-2)">/in/pedrozacharias</a></span></div>
+          <div class="row"><span class="k">languages</span><span class="v">PT · EN</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<main>
+<!-- ============================== STATS ============================== -->
+<section class="stats">
+  <div class="wrap" style="padding-inline:0">
+    <div class="stats-inner">
+      <div class="stat"><div class="num"><span data-count="6">0</span><span class="suffix">+</span></div><div class="lbl">Years in data</div></div>
+      <div class="stat"><div class="num"><span data-count="10">0</span><span class="suffix">M+</span></div><div class="lbl">Events / day</div></div>
+      <div class="stat"><div class="num"><span data-count="80">0</span><span class="suffix">%</span></div><div class="lbl">Cost reduction</div></div>
+      <div class="stat"><div class="num"><span data-count="30">0</span><span class="suffix">K+</span></div><div class="lbl">Monthly API calls</div></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ── EXPERIENCE ── -->
-  <section id="experience">
-    <div class="section-label">Experience</div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="card-title">Senior Data Engineer</span>
-          <span class="badge green">In Progress</span>
-          <div class="card-company">OLX Group</div>
-        </div>
-        <div class="card-right">
-          <span class="card-date">May 2026 — Present · 1 mo</span>
-          <button class="toggle-btn" aria-label="Toggle details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Recently promoted to Senior Data Engineer, role just started, more to come.</p>
+<!-- ============================== ABOUT ============================== -->
+<section class="block" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="kicker">01 / about</span>
+      <h2 class="section-title">I make data dependable.</h2>
+      <p>For six years I've worked at the intersection of data engineering, platform reliability, and AI, building the infrastructure that ingestion, transformation, and orchestration pipelines run on, while evolving toward AI powered systems that surface insights on demand.</p>
+      <p>I care about idempotency, lineage, and cost. A pipeline isn't done when the data lands. It's done when it's tested, observable, documented, and cheap enough to run forever. My most recent work adds LLMs and vector search into that equation.</p>
+      <div class="about-tags">
+        <span class="tag">data mesh</span>
+        <span class="tag">batch pipelines</span>
+        <span class="tag">data modeling</span>
+        <span class="tag">orchestration</span>
+        <span class="tag">LLMs + RAG</span>
+        <span class="tag">finops</span>
       </div>
     </div>
-
-    <div class="card collapsed">
-      <div class="card-header">
-        <div>
-          <span class="card-title">Data Engineer</span>
-          <div class="card-company">OLX Group</div>
+    <div class="reveal">
+      <div class="pipeline">
+        <div class="pipeline-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="title">dag · motors_domain_pipeline</span>
         </div>
-        <div class="card-right">
-          <span class="card-date">Apr 2024 — May 2026 · 2 yrs 2 mos</span>
-          <button class="toggle-btn" aria-label="Toggle details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Part of the Data Domain Team implementing Data Mesh principles, evolving from building robust data products to developing AI-powered solutions, collaborating with Backend Engineers, Product Analysts, and Data Scientists to deliver domain-oriented, decentralized data ownership.</p>
-        <ul>
-          <li>Built domain-oriented data products for Motors platforms serving 2M+ MAU and processing 10M+ behavioural events/day.</li>
-          <li>Reduced daily pipeline runtime from 8h to 1h and cut AWS Spectrum costs by 80% by refactoring datasets (column optimization, table decoupling, idempotent Airflow pipelines).</li>
-          <li>Operationalised Data Science workflows: refactored Python/Spark/SQL code, set up CI/CD (GitLab, Docker), provisioned infrastructure with Terraform, and integrated MLflow for reproducible tracking.</li>
-          <li>Developed and maintained low-latency APIs (AWS API Gateway, FastAPI) handling 30K+ monthly requests, with monitoring via New Relic dashboards and alerts.</li>
-          <li>Developed an internal AI agent transforming natural-language business questions into actionable answers, using LLMs, vector search, and RAG-style pipelines served through company-wide APIs and MCP tools.</li>
-        </ul>
+        <svg viewBox="0 0 420 300" role="img" aria-label="Data pipeline diagram">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0 0 L6 3 L0 6 Z" fill="var(--faint)"/>
+            </marker>
+            <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="var(--accent)"/>
+              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- edges -->
+          <g stroke="var(--line)" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+            <path d="M86 60 C140 60 140 150 188 150"/>
+            <path d="M86 150 L188 150"/>
+            <path d="M86 240 C140 240 140 150 188 150"/>
+            <path d="M262 150 L330 150"/>
+          </g>
+          <!-- animated flow pulses -->
+          <g stroke="url(#flow)" stroke-width="2.5" fill="none" stroke-linecap="round">
+            <path d="M86 150 L188 150" stroke-dasharray="30 72">
+              <animate attributeName="stroke-dashoffset" from="102" to="0" dur="2s" repeatCount="indefinite"/>
+            </path>
+            <path d="M262 150 L330 150" stroke-dasharray="22 46">
+              <animate attributeName="stroke-dashoffset" from="68" to="0" dur="1.6s" repeatCount="indefinite"/>
+            </path>
+          </g>
+          <!-- source nodes -->
+          <g>
+            <rect x="14" y="44" width="72" height="32" rx="7" fill="var(--bg-2)" stroke="var(--line)"/>
+            <text x="50" y="64" text-anchor="middle" class="node-label">events</text>
+            <rect x="14" y="134" width="72" height="32" rx="7" fill="var(--bg-2)" stroke="var(--line)"/>
+            <text x="50" y="154" text-anchor="middle" class="node-label">s3 raw</text>
+            <rect x="14" y="224" width="72" height="32" rx="7" fill="var(--bg-2)" stroke="var(--line)"/>
+            <text x="50" y="244" text-anchor="middle" class="node-label">postgres</text>
+          </g>
+          <!-- transform node -->
+          <g>
+            <rect x="188" y="124" width="74" height="52" rx="9" fill="var(--accent-dim)" stroke="var(--accent-line)"/>
+            <text x="225" y="146" text-anchor="middle" class="node-label" fill="var(--accent)">transform</text>
+            <text x="225" y="161" text-anchor="middle" class="node-sub">airflow · spark</text>
+          </g>
+          <!-- warehouse -->
+          <g>
+            <rect x="330" y="128" width="74" height="44" rx="9" fill="var(--bg-2)" stroke="var(--line)"/>
+            <text x="367" y="148" text-anchor="middle" class="node-label">warehouse</text>
+            <text x="367" y="162" text-anchor="middle" class="node-sub">redshift</text>
+          </g>
+        </svg>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="card collapsed">
-      <div class="card-header">
-        <div>
-          <span class="card-title">Junior Data Engineer</span>
-          <div class="card-company">OLX Group</div>
-        </div>
-        <div class="card-right">
-          <span class="card-date">Nov 2022 — Apr 2024 · 1 yr 6 mos</span>
-          <button class="toggle-btn" aria-label="Toggle details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Part of the Data Domain Team implementing Data Mesh principles across the company — developing data pipelines, refining data models, and driving data engineering best practices to foster decentralized data ownership and domain-oriented design using AWS, Trino, and Airflow.</p>
-        <ul>
-          <li>Developed entirely new domain-oriented data models to support vital domain analysis: modelled data from business needs, built batch-processing pipelines, and refactored unstructured processes into optimized models by decoupling large tables, making pipelines idempotent, and optimizing column partitions, distributions, and compression — reducing AWS Spectrum usage by up to 80% by syncing data from S3 to Redshift.</li>
-          <li>Assisted Analytics and Data Science teams in setting up Data Infrastructure resources, including S3, GitLab, and Airflow instances; promoted decentralized Data Ownership through Data Contracts, Data Quality alerts, Catalog Management, and governance practices.</li>
-          <li>Acted as Scrum Master for a team of 9 Data Engineers — facilitating Scrum ceremonies, organizing JIRA to team standards, implementing an Incident &amp; Response Workflow with PagerDuty, and introducing OKR Monitoring in Jira.</li>
-        </ul>
-      </div>
+<!-- ============================== SKILLS ============================== -->
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">02 / skills</span>
+      <h2 class="section-title">Tools of the trade</h2>
+      <p class="lede">A pragmatic stack built across 6 years of production data engineering, from cloud pipelines to AI powered APIs.</p>
     </div>
-
-    <div class="card collapsed">
-      <div class="card-header">
-        <div>
-          <span class="card-title">Junior / Mid Data Engineer</span>
-          <div class="card-company">Hiscox</div>
-        </div>
-        <div class="card-right">
-          <span class="card-date">May 2020 — Nov 2022</span>
-          <button class="toggle-btn" aria-label="Toggle details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Part of the team responsible for building the European Data Ecosystem from scratch for over 400 employees using the most up-to-date cloud technologies in Azure.</p>
-        <ul>
-          <li>Delivered critical data pipelines and reports for the Underwriting domain, helping achieve the team's objective of delivering over 50 reports in 1 year.</li>
-          <li>Implemented data pipelines in a Data Lake + Data Warehouse architecture and built Power BI reports to present the final data.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card collapsed">
-      <div class="card-header">
-        <div>
-          <span class="card-title">Junior Consultant</span>
-          <div class="card-company">Winsig</div>
-        </div>
-        <div class="card-right">
-          <span class="card-date">Sep 2019 — Apr 2020</span>
-          <button class="toggle-btn" aria-label="Toggle details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="card-body">
-        <p class="card-desc">Professional internship at the leading consulting company for ERP PHC, working as a consultant.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── EDUCATION ── -->
-  <section>
-    <div class="section-label">Education</div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="card-title">MSc Business Intelligence</span>
-          <div class="card-company">NOVA IMS University</div>
-        </div>
-        <span class="card-date">2019 — 2021</span>
-      </div>
-      <p class="edu-meta">GPA <span>16 / 20</span> &nbsp;·&nbsp; Best Courses: Big Data, Final Project, Business Intelligence II</p>
-      <div class="thesis">
-        <strong>Master Thesis</strong>
-        Developed a framework for Lisbon City Council to analyse 5 years of data on Local Cultural Policies, improving the management of their main activities. Built in collaboration with the Lisbon Municipal Directorate of Culture, based on the UNESCO Framework for Cultural Statistics (FCS). Data integration, transformation, and presentation were done using Power BI as an ETL tool and report builder. The final report is actively used by the entity to manage financial and non-financial support to cultural agents.
-        <br /><br />Grade: <strong style="color:#00d4aa">18 / 20</strong> &nbsp;—&nbsp;
-        <a href="https://hdl.handle.net/10362/134519" target="_blank" rel="noopener">Published in UNL Repository ↗</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <span class="card-title">BSc Business Administration</span>
-          <div class="card-company">Universidade Europeia</div>
-        </div>
-        <span class="card-date">2016 — 2019</span>
-      </div>
-      <p class="edu-meta">GPA <span>15 / 20</span> &nbsp;·&nbsp; Merit scholarship for the entire degree</p>
-      <p class="card-desc" style="margin-top:10px">Best Courses: Financial Calculations, Governance Models, Management Cases, Cost Accounting, Leadership and Team Management.</p>
-    </div>
-  </section>
-
-  <!-- ── SKILLS ── -->
-  <section>
-    <div class="section-label">Skills &amp; Technologies</div>
     <div class="skills-grid">
-      <div class="skill-group">
-        <h4>Cloud &amp; Infra</h4>
-        <div class="tags">
-          <span class="tag">AWS</span>
-          <span class="tag">Azure</span>
-          <span class="tag">Terraform</span>
-          <span class="tag">K8S</span>
-          <span class="tag">Docker</span>
-        </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">{ }</span> Languages &amp; processing</h3>
+        <div class="skill"><div class="top"><span>Python</span><span class="lvl">expert</span></div><div class="bar" data-level="94"><i></i></div></div>
+        <div class="skill"><div class="top"><span>SQL</span><span class="lvl">expert</span></div><div class="bar" data-level="96"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Apache Spark / PySpark</span><span class="lvl">advanced</span></div><div class="bar" data-level="82"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Bash</span><span class="lvl">working</span></div><div class="bar" data-level="65"><i></i></div></div>
       </div>
-      <div class="skill-group">
-        <h4>Data &amp; Pipelines</h4>
-        <div class="tags">
-          <span class="tag">Airflow</span>
-          <span class="tag">Redshift</span>
-          <span class="tag">Trino</span>
-          <span class="tag">Spark</span>
-          <span class="tag">Power BI</span>
-        </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">[ ]</span> Orchestration &amp; infra</h3>
+        <div class="skill"><div class="top"><span>Apache Airflow</span><span class="lvl">expert</span></div><div class="bar" data-level="92"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Terraform</span><span class="lvl">advanced</span></div><div class="bar" data-level="80"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Docker / Kubernetes</span><span class="lvl">advanced</span></div><div class="bar" data-level="78"><i></i></div></div>
+        <div class="skill"><div class="top"><span>GitLab CI / CD</span><span class="lvl">advanced</span></div><div class="bar" data-level="82"><i></i></div></div>
       </div>
-      <div class="skill-group">
-        <h4>AI &amp; ML</h4>
-        <div class="tags">
-          <span class="tag">LLMs</span>
-          <span class="tag">RAG</span>
-          <span class="tag">PydanticAI</span>
-          <span class="tag">LangGraph</span>
-          <span class="tag">MLflow</span>
-          <span class="tag">Qdrant</span>
-          <span class="tag">Arize</span>
-        </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">&lt;/&gt;</span> Cloud &amp; storage</h3>
+        <div class="skill"><div class="top"><span>AWS (S3, Spectrum, API GW)</span><span class="lvl">expert</span></div><div class="bar" data-level="90"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Redshift / Trino</span><span class="lvl">expert</span></div><div class="bar" data-level="88"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Azure (ADF, Synapse, ADLS)</span><span class="lvl">advanced</span></div><div class="bar" data-level="78"><i></i></div></div>
+        <div class="skill"><div class="top"><span>FastAPI</span><span class="lvl">advanced</span></div><div class="bar" data-level="80"><i></i></div></div>
       </div>
-      <div class="skill-group">
-        <h4>Languages</h4>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Bash</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4>APIs &amp; DevOps</h4>
-        <div class="tags">
-          <span class="tag">FastAPI</span>
-          <span class="tag">MCP</span>
-          <span class="tag">GitLab CI</span>
-          <span class="tag">New Relic</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4>Data Governance</h4>
-        <div class="tags">
-          <span class="tag">OpenMetadata</span>
-          <span class="tag">Data Mesh</span>
-          <span class="tag">dbt</span>
-        </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">~/</span> AI &amp; ML</h3>
+        <div class="skill"><div class="top"><span>LLMs + RAG pipelines</span><span class="lvl">advanced</span></div><div class="bar" data-level="84"><i></i></div></div>
+        <div class="skill"><div class="top"><span>PydanticAI / LangGraph</span><span class="lvl">advanced</span></div><div class="bar" data-level="78"><i></i></div></div>
+        <div class="skill"><div class="top"><span>Vector search (Qdrant)</span><span class="lvl">advanced</span></div><div class="bar" data-level="76"><i></i></div></div>
+        <div class="skill"><div class="top"><span>MLflow / Arize</span><span class="lvl">working</span></div><div class="bar" data-level="65"><i></i></div></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── CERTIFICATIONS ── -->
-  <section>
-    <div class="section-label">Certifications</div>
-    <div class="certs">
-      <div class="cert"><span class="cert-dot"></span>GenAI Nanodegree — Udacity</div>
-      <div class="cert"><span class="cert-dot"></span>AWS Cloud Practitioner</div>
-      <div class="cert"><span class="cert-dot"></span>DP-203 — Azure Data Engineer</div>
-      <div class="cert"><span class="cert-dot"></span>DA-100 — Power BI</div>
-      <div class="cert"><span class="cert-dot"></span>DP-900 — Azure Data Fundamentals</div>
-      <div class="cert"><span class="cert-dot"></span>AZ-900 — Azure Fundamentals</div>
+<!-- ============================== EXPERIENCE ============================== -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">03 / experience</span>
+      <h2 class="section-title">Where I've shipped</h2>
     </div>
-  </section>
+    <div class="timeline">
 
-  <!-- ── LANGUAGES & INTERESTS ── -->
-  <section>
-    <div class="section-label">Languages &amp; Interests</div>
-    <div class="card" style="display:flex;flex-wrap:wrap;gap:32px">
-      <div>
-        <h4 style="font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Languages</h4>
-        <div class="tags">
-          <span class="tag">Portuguese — Native</span>
-          <span class="tag">English — Fluent</span>
+      <div class="tl-item reveal">
+        <div class="when">May 2026 · Present</div>
+        <h3>Senior Data Engineer <span class="tl-badge">current</span></h3>
+        <div class="co"><b>OLX Group</b> · Lisbon, PT</div>
+        <ul>
+          <li>Recently promoted to Senior Data Engineer, building on strong foundations in data products and AI powered solutions to take on broader technical leadership across the Data Domain.</li>
+        </ul>
+        <div class="chips"><span>Data Mesh</span><span>AWS</span><span>Airflow</span><span>Python</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="when">Apr 2024 · May 2026 · 2 yrs 2 mos</div>
+        <h3>Data Engineer</h3>
+        <div class="co"><b>OLX Group</b> · Lisbon, PT</div>
+        <ul>
+          <li>Built domain oriented data products for Motors platforms serving 2M+ MAU and processing 10M+ behavioural events per day.</li>
+          <li>Reduced daily pipeline runtime from 8h to 1h and cut AWS Spectrum costs by 80% via column optimization, table decoupling, and idempotent Airflow DAGs.</li>
+          <li>Operationalised Data Science workflows: refactored Python/Spark/SQL, set up CI/CD (GitLab, Docker), provisioned infra with Terraform, integrated MLflow for reproducible tracking.</li>
+          <li>Developed and maintained low latency APIs (AWS API Gateway, FastAPI) handling 30K+ monthly requests, monitored via New Relic dashboards and alerts.</li>
+          <li>Built an internal AI agent transforming natural language business questions into actionable answers using LLMs, vector search, and RAG style pipelines served via company wide APIs and MCP tools.</li>
+        </ul>
+        <div class="chips"><span>Airflow</span><span>Spark</span><span>Redshift</span><span>FastAPI</span><span>LLMs</span><span>RAG</span><span>Terraform</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="when">Nov 2022 · Apr 2024 · 1 yr 6 mos</div>
+        <h3>Junior Data Engineer</h3>
+        <div class="co"><b>OLX Group</b> · Lisbon, PT</div>
+        <ul>
+          <li>Built domain oriented data models from business needs: batch pipelines, table decoupling, idempotent patterns, and column optimization reducing AWS Spectrum usage by up to 80%.</li>
+          <li>Assisted Analytics and Data Science teams with data infrastructure (S3, GitLab, Airflow) and promoted Data Ownership via Data Contracts, quality alerts, and catalog management.</li>
+          <li>Acted as Scrum Master for a team of 9 engineers, facilitating ceremonies, organizing JIRA, implementing a PagerDuty incident workflow, and introducing OKR monitoring.</li>
+        </ul>
+        <div class="chips"><span>Trino</span><span>Airflow</span><span>AWS</span><span>Data Contracts</span><span>OpenMetadata</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="when">May 2020 · Nov 2022</div>
+        <h3>Junior / Mid Data Engineer</h3>
+        <div class="co"><b>Hiscox</b> · Lisbon, PT</div>
+        <ul>
+          <li>Part of the team building the European Data Ecosystem from scratch for 400+ employees using Azure cloud technologies.</li>
+          <li>Delivered critical data pipelines and reports for the Underwriting domain, contributing to shipping 50+ reports in a single year.</li>
+          <li>Implemented data pipelines in a Data Lake + Data Warehouse architecture and built Power BI reports for the final data layer.</li>
+        </ul>
+        <div class="chips"><span>Azure</span><span>ADF</span><span>Synapse</span><span>Power BI</span><span>SQL</span></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="when">Sep 2019 · Apr 2020</div>
+        <h3>Junior Consultant</h3>
+        <div class="co"><b>Winsig</b> · Lisbon, PT</div>
+        <ul>
+          <li>Professional internship at the leading consulting firm for ERP PHC in Portugal, delivering reporting and BI solutions for enterprise clients.</li>
+        </ul>
+        <div class="chips"><span>PHC ERP</span><span>SQL</span><span>Reporting</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROJECTS ============================== -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">04 / projects</span>
+      <h2 class="section-title">Selected work</h2>
+      <p class="lede">Notable systems and initiatives delivered at scale, built end to end, running in production.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="pj-top">
+          <span class="pj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+          <span class="pj-tag">AI / LLMs</span>
+        </div>
+        <h3>Natural Language Analytics Agent</h3>
+        <p>Internal AI agent that transforms natural language business questions into actionable answers, powered by LLMs, vector search, RAG style pipelines, and served via company wide APIs and MCP tools.</p>
+        <div class="pj-stack"><span>LLMs</span><span>RAG</span><span>Qdrant</span><span>FastAPI</span><span>MCP</span><span>LangGraph</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="pj-top">
+          <span class="pj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>
+          <span class="pj-tag">platform</span>
+        </div>
+        <h3>Pipeline Optimization</h3>
+        <p>Reduced daily pipeline runtime from 8h to 1h and cut AWS Spectrum costs by 80% through column optimization, table decoupling, idempotent Airflow DAGs, and Redshift data sync.</p>
+        <div class="pj-stack"><span>Airflow</span><span>Redshift</span><span>AWS Spectrum</span><span>Python</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="pj-top">
+          <span class="pj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+          <span class="pj-tag">data products</span>
+        </div>
+        <h3>Motors Domain Data Products</h3>
+        <p>Domain oriented data products for Motors platforms with 2M+ MAU and 10M+ behavioural events per day, covering the full pipeline from raw ingestion to analytics ready models.</p>
+        <div class="pj-stack"><span>Trino</span><span>Spark</span><span>Airflow</span><span>Data Mesh</span><span>OpenMetadata</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="pj-top">
+          <span class="pj-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></span>
+          <span class="pj-tag">MLOps</span>
+        </div>
+        <h3>ML Infrastructure Platform</h3>
+        <p>Operationalised Data Science workflows end to end: CI/CD with GitLab, Docker containerisation, Terraform provisioned infrastructure, and MLflow for reproducible experiment tracking.</p>
+        <div class="pj-stack"><span>MLflow</span><span>GitLab CI</span><span>Docker</span><span>Terraform</span><span>Arize</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EDUCATION ============================== -->
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="block-head reveal">
+      <span class="kicker">05 / education &amp; certs</span>
+      <h2 class="section-title">Foundations</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-col reveal">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="et"><span class="name">MSc Business Intelligence</span><span class="yr">2019 · 2021</span></div>
+          <div class="desc">NOVA IMS University · GPA 16/20 · Best courses: Big Data, Business Intelligence II, Final Project.</div>
+          <div class="thesis-block">
+            <strong>Master Thesis · Grade 18/20</strong>
+            Framework for Lisbon City Council to analyse 5 years of Local Cultural Policy data, built in collaboration with the Municipal Directorate of Culture using the UNESCO FCS framework.
+            <a href="https://hdl.handle.net/10362/134519" target="_blank" rel="noopener">Published in UNL Repository ↗</a>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="et"><span class="name">BSc Business Administration</span><span class="yr">2016 · 2019</span></div>
+          <div class="desc">Universidade Europeia · GPA 15/20 · Merit scholarship for the entire degree.</div>
         </div>
       </div>
-      <div>
-        <h4 style="font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Interests</h4>
-        <div class="tags">
-          <span class="tag">Travel</span>
-          <span class="tag">Cooking</span>
-          <span class="tag">Data</span>
-          <span class="tag">Investments</span>
-        </div>
+      <div class="edu-col reveal">
+        <h3>Certifications</h3>
+        <div class="cert"><span class="ck ck-udacity"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1.5-10v6a1.5 1.5 0 003 0v-6H12v6a.5.5 0 01-1 0v-6h-1.5z"/></svg></span><span class="cn">GenAI Nanodegree</span><span class="cy">Udacity</span></div>
+        <div class="cert"><span class="ck ck-aws"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 16.8c1.4 1 3.4 1.6 5.5 1.6s4.1-.6 5.5-1.6l-.6-.8c-1.2.9-3.1 1.4-4.9 1.4s-3.7-.5-4.9-1.4l-.6.8z"/><path d="M19.2 14.7l2.3.9-1.8 1.6-.5-2.5zM4.8 14.7l-2.3.9 1.8 1.6.5-2.5z"/><path d="M7 12c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.1-.36 2.12-.96 2.94H8.96A5.01 5.01 0 017 12z"/></svg></span><span class="cn">AWS Cloud Practitioner</span><span class="cy">AWS</span></div>
+        <div class="cert"><span class="ck ck-azure"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.05 4.24L6.56 17.47l3.86.03 1.32-2.97h4.89l.95 2.97H21L14.89 4.24h-1.84zm-.25 3.54l2.01 4.39H10.8l2-4.39z"/></svg></span><span class="cn">DP-203 Azure Data Engineer</span><span class="cy">Microsoft</span></div>
+        <div class="cert"><span class="ck ck-azure"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.05 4.24L6.56 17.47l3.86.03 1.32-2.97h4.89l.95 2.97H21L14.89 4.24h-1.84zm-.25 3.54l2.01 4.39H10.8l2-4.39z"/></svg></span><span class="cn">DA-100 Power BI</span><span class="cy">Microsoft</span></div>
+        <div class="cert"><span class="ck ck-azure"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.05 4.24L6.56 17.47l3.86.03 1.32-2.97h4.89l.95 2.97H21L14.89 4.24h-1.84zm-.25 3.54l2.01 4.39H10.8l2-4.39z"/></svg></span><span class="cn">DP-900 Azure Data Fundamentals</span><span class="cy">Microsoft</span></div>
+        <div class="cert"><span class="ck ck-azure"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.05 4.24L6.56 17.47l3.86.03 1.32-2.97h4.89l.95 2.97H21L14.89 4.24h-1.84zm-.25 3.54l2.01 4.39H10.8l2-4.39z"/></svg></span><span class="cn">AZ-900 Azure Fundamentals</span><span class="cy">Microsoft</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-</main>
+<!-- ============================== CONTACT ============================== -->
+<section class="contact" id="contact">
+  <div class="wrap contact-inner reveal">
+    <span class="kicker" style="justify-content:center">06 / contact</span>
+    <h2>Let's build something<br /><span class="accent">that doesn't break.</span></h2>
+    <p class="lede">Open to new challenges, collaborations, or a good conversation about data engineering and AI.</p>
+    <div class="contact-links">
+      <a href="mailto:pedrozacharias1@gmail.com" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        pedrozacharias1@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/pedrozacharias/" target="_blank" rel="noopener" class="btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/pedrozach" target="_blank" rel="noopener" class="btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        pedrozach
+      </a>
+    </div>
+  </div>
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Pedro Zacharias · built from raw events.</span>
+    <span><a href="#top">back to top ↑</a></span>
+  </footer>
+</section>
 
-<script>
-  document.querySelectorAll('#experience .card').forEach(card => {
-    card.addEventListener('click', () => {
-      card.classList.toggle('collapsed');
-    });
-  });
-</script>
+<script src="cv-app.js"></script>
 </body>
 </html>
